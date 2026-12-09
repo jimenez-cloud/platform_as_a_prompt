@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you reuse or build on this idea, please cite it as below."
+title: "Platform as a Prompt"
+abstract: >-
+  A pattern for running shared infrastructure for people who build with AI
+  agents: their agent reads a catalog written for agents, requests ready-made
+  multi-tenant components through issues, and receives a URL and a key
+  instead of access to the infrastructure.
+authors:
+  - alias: rogithub
+date-released: 2026-12-09
+license: CC-BY-4.0
+repository-code: "https://github.com/jimenez-cloud/platform_as_a_prompt"
+url: "https://paap.xplaya.com"
+keywords:
+  - platform engineering
+  - AI agents
+  - internal developer platform
+  - prompt

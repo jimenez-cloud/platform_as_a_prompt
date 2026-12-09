@@ -1,0 +1,27 @@
+name: Something new
+description: Nothing in the catalog fits, or you want one of the 💡 ideas opened up.
+title: "[new] "
+labels: ["new"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste a key or password here. Issues are public and written by anyone.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What the person needs to do, not how to build it.
+    validations:
+      required: true
+  - type: textarea
+    id: closest
+    attributes:
+      label: Closest thing in the catalog
+      description: Which component or idea comes closest, and what is missing.
+  - type: textarea
+    id: volume
+    attributes:
+      label: Expected volume
+    validations:
+      required: true
