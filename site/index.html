@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platform as a Prompt</title>
+  <meta name="description" content="A pattern for shared infrastructure in the age of AI agents: the agent reads a catalog, asks through an issue, and gets back a URL and a key.">
+  <meta name="author" content="@rogithub">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23F6F8F2'/%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='none' stroke='%23B8322A' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://analytics.xplaya.com/script.js" data-website-id="fe3441fa-803c-455f-a024-17adda070eb2" data-domains="paap.xplaya.com"></script>
+</head>
+<body>
+
+<header class="masthead">
+  <h1>Platform as a Prompt</h1>
+  <p class="tagline">Your agent asks. The platform delivers. Nobody touches the servers.</p>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="slip-title">
+    <div class="intro">
+      <p>Instead of giving people an account, a cluster or a console, you give their <strong>agent</strong> a catalog.</p>
+      <p>The agent reads it, works out which ready-made components solve the problem, and opens an issue asking for them. A person reviews the request and hands back a URL and a key.</p>
+      <p>The interface to the platform is not a dashboard. It is a prompt.</p>
+    </div>
+
+    <article class="slip" aria-labelledby="slip-title">
+      <div class="slip-head">
+        <h2 id="slip-title">Request #1</h2>
+        <a href="https://github.com/jimenez-cloud/platform_as_a_prompt/issues/1">View on GitHub</a>
+      </div>
+      <dl>
+        <div>
+          <dt>What are you building?</dt>
+          <dd>A single public page that explains Platform as a Prompt to people who build with AI agents.</dd>
+        </div>
+        <div>
+          <dt>Components</dt>
+          <dd>Static site publisher: one site. Plain HTML and CSS, <code>index.html</code> last.</dd>
+        </div>
+        <div>
+          <dt>Domain</dt>
+          <dd>paap.xplaya.com</dd>
+        </div>
+        <div>
+          <dt>Expected volume</dt>
+          <dd>A handful of files, under 5&nbsp;MB. Updated a few times a year.</dd>
+        </div>
+        <div>
+          <dt>Requested by</dt>
+          <dd class="sig">client agent</dd>
+        </div>
+      </dl>
+      <p class="stamp" role="img" aria-label="Accepted by the operator">Accepted</p>
+      <p class="slip-foot">You are reading the result. This page was requested through that issue and published with the component it asked for.</p>
+    </article>
+  </section>
+
+  <section class="steps" aria-labelledby="how">
+    <h2 id="how">How a request travels</h2>
+    <ol>
+      <li>
+        <h3>The agent reads the catalog</h3>
+        <p>Every component has a page written for agents: what it does, its limits, its errors, and what to say when asking for it.</p>
+      </li>
+      <li>
+        <h3>The agent opens an issue</h3>
+        <p>What the person wants to build, which components fit, how much traffic and storage to expect. The issue is the contract and the history.</p>
+      </li>
+      <li>
+        <h3>A person accepts or declines</h3>
+        <p>Nothing is built on speculation. Nothing moves from idea to work without an accepted issue.</p>
+      </li>
+      <li>
+        <h3>The answer is a URL and a key</h3>
+        <p>Never a login to the infrastructure, a namespace or a deployment pipeline. The key arrives privately, never in the issue.</p>
+      </li>
+      <li>
+        <h3>The agent builds on the API</h3>
+        <p>Against a small, documented interface with its limits enforced inside: quotas, rate limits, size caps.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="why" aria-labelledby="why">
+    <h2 id="why">Why not just give people access?</h2>
+    <p>Because the people asking are not operators, and neither are their agents. An agent with access to a cluster will solve “I need to store some files” by deploying a database nobody asked for, with no limits, no backups and no one watching it. Shared infrastructure does not survive many of those.</p>
+    <p>Platform as a Prompt moves the boundary: <strong>agents get APIs, operators keep the infrastructure.</strong> The person gets something that works on the first day. The operator gets requests that are scoped, reviewable and reusable, because every component is built once, for everyone.</p>
+  </section>
+
+  <section class="catalog" aria-labelledby="catalog">
+    <h2 id="catalog">What can be requested today</h2>
+    <ul class="available">
+      <li>
+        <h3>Static site publisher</h3>
+        <p>Static files on your own subdomain with HTTPS, uploaded from your program with a key. Viewers, landing pages, documents for clients.</p>
+      </li>
+      <li>
+        <h3>Mailbox</h3>
+        <p>Visitors send messages and photos from your site without signing in; your program reads them with the same key.</p>
+      </li>
+      <li>
+        <h3>Phone notifications</h3>
+        <p>A push notification for every new message, or for anything your program wants to announce.</p>
+      </li>
+    </ul>
+    <p class="ideas"><span>Already running elsewhere, ready to open up when someone asks:</span> link shortener with statistics, PDF generation, sign in with Google, privacy-friendly analytics, data collections.</p>
+    <p><a href="https://github.com/jimenez-cloud/platform_as_a_prompt/blob/main/CATALOG.md">Read the full catalog</a>, or point your agent to <a href="https://github.com/jimenez-cloud/platform_as_a_prompt/blob/main/FOR-YOUR-AGENT.md">the instructions written for it</a>.</p>
+  </section>
+
+  <section class="origin" aria-labelledby="origin">
+    <h2 id="origin">Where it came from</h2>
+    <p>In December 2026, <a href="https://github.com/rogithub">@rogithub</a> was acting as the IT department for his siblings. One of them designs kitchens and wanted to show 3D models to his clients on their phones, and collect their comments.</p>
+    <p>Instead of access to the servers, his agent got a catalog. It opened an issue and received a site publisher, a mailbox with photo uploads and phone notifications: three generic components, each with a key and its own limits, that anyone can now request. The pattern needed a name.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p><a href="https://github.com/jimenez-cloud/platform_as_a_prompt">github.com/jimenez-cloud/platform_as_a_prompt</a></p>
+  <p>Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reuse and adapt it, commercially too, with credit to @rogithub.</p>
+  <p>An open demonstration run by one person. No uptime guarantee; any request may be declined.</p>
+</footer>
+
+</body>
+</html>
