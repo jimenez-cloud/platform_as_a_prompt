@@ -33,6 +33,36 @@ not run server-side code.
   stalled, `413` file too large, `429` too many uploads (honor
   `Retry-After`), `503` busy (honor `Retry-After`), `507` out of space.
 
+#### API reference
+
+Route and field names are in Spanish (the service was first built for
+Spanish speakers); use them exactly as written. Every call goes to your
+site's own host, e.g. `https://viewer.example.com`, with
+`Authorization: Bearer <key>`. Errors always come back as
+`{"error": "message"}`.
+
+| Method and route | What it does |
+|---|---|
+| `PUT /_api/archivos/{path}` | Upload or replace a file. The body is the raw file. Responds `201` with `ruta`, `bytes`, `etag` (sha256 of the content) and `tipo` (content type). |
+| `DELETE /_api/archivos/{path}` | Delete a file: `204`, or `404` if it did not exist. |
+| `DELETE /_api/archivos/{folder}/` | Delete a whole folder (note the trailing `/`): `{"borrados": n}`. |
+| `GET /_api/archivos?prefijo={folder}/&despues={path}&limite={n}` | List your files in path order (`limite` 1 to 1000, default 200). If there are more, `siguiente` holds the path to pass as `despues`; otherwise `null`. |
+| `GET /_api/uso` | `usado_bytes`, `limite_bytes` and `archivos` (file count). |
+
+- The content type is taken from the file extension when you do not send
+  `Content-Type`, so the simplest upload sends none.
+- `https://{site}/folder/` serves `folder/index.html`; `/folder` without the
+  slash redirects to `/folder/`.
+
+```bash
+# Upload (index.html last), then check usage.
+curl -X PUT -H "Authorization: Bearer $KEY" --data-binary @style.css \
+  https://viewer.example.com/_api/archivos/style.css
+curl -X PUT -H "Authorization: Bearer $KEY" --data-binary @index.html \
+  https://viewer.example.com/_api/archivos/index.html
+curl -H "Authorization: Bearer $KEY" https://viewer.example.com/_api/uso
+```
+
 ### Mailbox
 
 Lets visitors of your site send you messages with optional photos,
@@ -41,12 +71,26 @@ key. Good for client feedback, contact forms and simple orders.
 
 - **Lives on your site's host**, under its own path, so your pages need no
   CORS setup.
-- **Sending (public):** a `multipart/form-data` POST with a text, an
-  optional name, an optional JSON `data` field and up to 5 photos (JPG,
-  PNG or WebP, checked by content).
-- **Reading (with your key):** list messages by thread with cursor
-  pagination, download photos, mark as read, delete a message or a whole
-  thread.
+- **Sending (public):** `POST /_buzon/{mailbox}/{thread}` as
+  `multipart/form-data`, with the fields `texto` (required, up to 4 000
+  characters), `nombre` (optional, up to 100), `datos` (optional JSON, up to
+  16 KB), `cf-turnstile-response` (if the mailbox requires Turnstile; it
+  must come **before** the photos) and `fotos` (up to 5 JPG, PNG or WebP
+  files, checked by content). Responds `201 {"id": "…"}`.
+- **Reading (with your site's key):**
+
+  | Method and route | What it does |
+  |---|---|
+  | `GET /_api/buzon/{mailbox}/mensajes?hilo=&despues=&no_leidos=1&limite=` | Messages, oldest first (`limite` 1 to 200, default 50). `siguiente` is the `id` of the last message on the page; pass it as `despues` to continue or to poll for new ones. |
+  | `GET /_api/buzon/{mailbox}/fotos/{photo_id}` | Download a photo. |
+  | `POST /_api/buzon/{mailbox}/leidos` | Body `{"ids": [...]}`: mark as read → `{"marcados": n}`. |
+  | `DELETE /_api/buzon/{mailbox}/mensajes/{id}` | Delete one message and its photos. |
+  | `DELETE /_api/buzon/{mailbox}/hilos/{thread}` | Delete a whole thread → `{"borrados": n}`. |
+
+- **Mailbox errors:** `400` invalid field or photo, `403` Turnstile missing
+  or failed (or the form is not on your site), `404` unknown mailbox, `413`
+  photo too large, `429` too many messages (honor `Retry-After`), `503` busy
+  or verification unavailable, `507` mailbox or thread full.
 - **Spam protection:** per-sender and per-thread rate limits, a separate
   quota per mailbox, and optional (recommended) Cloudflare Turnstile. Forms
   only work from pages published on your own site.
