@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Platform as a Prompt</title>
-  <meta name="description" content="A pattern for shared infrastructure in the age of AI agents: the agent reads a catalog, asks through an issue, and gets back a URL and a key.">
+  <meta name="description" content="If you can't explain what you need, your AI can ask for you. A person's AI acts as their technical representative with the expert who can help them.">
   <meta name="author" content="@rogithub">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23F6F8F2'/%3E%3Crect x='5' y='5' width='22' height='22' rx='2' fill='none' stroke='%23B8322A' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -14,16 +14,16 @@
 
 <header class="masthead">
   <h1>Platform as a Prompt</h1>
-  <p class="tagline">Your agent asks. The platform delivers. Nobody touches the servers.</p>
+  <p class="tagline">If you can’t explain what you need, your AI can ask for you.</p>
 </header>
 
 <main>
 
   <section class="hero" aria-labelledby="slip-title">
     <div class="intro">
-      <p>Instead of giving people an account, a cluster or a console, you give their <strong>agent</strong> a catalog.</p>
-      <p>The agent reads it, works out which ready-made components solve the problem, and opens an issue asking for them. A person reviews the request and hands back a URL and a key.</p>
-      <p>The interface to the platform is not a dashboard. It is a prompt.</p>
+      <p>When someone who does not know technology asks an expert for help, the hard part is the conversation. They cannot explain what they need, because they do not know what they are asking for.</p>
+      <p>Here, the person’s AI does the asking. It already knows what they built and what they want, reads what the expert offers, and writes the request in the expert’s terms. The expert answers the same way, and the AI translates back.</p>
+      <p>Nobody has to explain what they don’t understand.</p>
     </div>
 
     <article class="slip" aria-labelledby="slip-title">
@@ -58,8 +58,16 @@
     </article>
   </section>
 
+  <section class="origin" aria-labelledby="origin">
+    <h2 id="origin">What happened</h2>
+    <p>In December 2026, a man who designs kitchens and knows nothing about programming asked an AI to build him a way to show 3D models to his clients on their phones. It worked, up to a point. A site of his own, comments and photos from his clients, a notification when one arrived: that was beyond what it could set up for him alone.</p>
+    <p>He asked his brother, <a href="https://github.com/rogithub">@rogithub</a>, who knows more about computers. The brother didn’t offer to build it, and didn’t ask him to explain what he couldn’t. He published a catalog of what he could offer, written for an AI to read. <strong>The kitchen designer’s AI read it and wrote the request on his behalf.</strong> The answer came back the same way: a site, a mailbox and notifications, each with a key and its own limits.</p>
+    <p>The kitchen designer never had to understand servers. The brother never had to understand kitchen design software. The channel was an ordinary issue tracker; what was new was who spoke for whom.</p>
+  </section>
+
   <section class="steps" aria-labelledby="how">
     <h2 id="how">How a request travels</h2>
+    <p class="lede">The mechanism is deliberately ordinary. This is how it works for shared infrastructure, the first place it was tried.</p>
     <ol>
       <li>
         <h3>The agent reads the catalog</h3>
@@ -110,11 +118,6 @@
     <p><a href="https://github.com/jimenez-cloud/platform_as_a_prompt/blob/main/CATALOG.md">Read the full catalog</a>, or point your agent to <a href="https://github.com/jimenez-cloud/platform_as_a_prompt/blob/main/FOR-YOUR-AGENT.md">the instructions written for it</a>.</p>
   </section>
 
-  <section class="origin" aria-labelledby="origin">
-    <h2 id="origin">Where it came from</h2>
-    <p>In December 2026, <a href="https://github.com/rogithub">@rogithub</a> was acting as the IT department for his siblings. One of them designs kitchens and wanted to show 3D models to his clients on their phones, and collect their comments.</p>
-    <p>Instead of access to the servers, his agent got a catalog. It opened an issue and received a site publisher, a mailbox with photo uploads and phone notifications: three generic components, each with a key and its own limits, that anyone can now request. The pattern needed a name.</p>
-  </section>
 
 </main>
 

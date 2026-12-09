@@ -1,20 +1,58 @@
 # Platform as a Prompt (PaaP)
 
-**Your AI agent asks. The platform delivers. Nobody touches the servers.**
+**If you can't explain what you need, your AI can ask for you.**
 
-Platform as a Prompt is a way to run shared infrastructure for people who
-build with AI agents but are not, and do not want to be, infrastructure
-engineers.
+## The problem is translation
 
-Instead of giving people an account, a cluster or a console, you give their
-**agent** a catalog. The agent reads it, works out which ready-made
-components solve the problem, and opens an **issue** asking for them. A
-human operator reviews the request, switches the components on and hands
-back a URL and a key. The agent then builds against a small, documented API.
+When someone who does not know technology asks someone who does for help,
+the hard part is rarely the technology. It is the conversation. The person
+asking cannot explain what they need, because they do not know what they
+are asking for. The expert cannot guess, because they do not know the
+person's work. "Tell me exactly what you want" goes badly for both sides,
+and the usual way out is for the expert to take the whole thing over and
+build it their way.
 
-The interface to the platform is not a dashboard or a CLI. It is a prompt:
-a catalog written so that an agent can understand it, plus an issue that
-the agent writes.
+## What happened
+
+In December 2026, a man who designs kitchens and knows nothing about
+programming asked an AI to build him a small system: a way to show 3D
+models of his kitchens to his clients on their phones. It worked, but only
+up to a point. What he really wanted (a site of his own, comments and
+photos from his clients, a notification when one arrived) was beyond what
+the AI could set up for him alone.
+
+So he asked his brother, [@rogithub](https://github.com/rogithub), who
+knows more about computers. The brother did not say "I'll build it for
+you", and he did not ask him to explain something he could not explain.
+
+Instead, the brother published a catalog of what he could offer, written
+so that an AI can read it. **The kitchen designer's AI read it and wrote the request
+on his behalf**: what he was building, which pieces fit, how much traffic
+and storage to expect. It had all the context already, because it had built
+the first version with him. The brother answered in the same orderly way,
+with a site, a mailbox and notifications, each with a key and its own
+limits. The AI took the answer back and went on building.
+
+The kitchen designer never had to understand servers. The brother never
+had to understand the kitchen design software. Neither had to translate.
+
+## The idea
+
+**The person's AI acts as their technical representative.** It knows what
+the person has built and what they want, it reads what the expert offers,
+and it negotiates for them in the expert's language. The expert answers in
+the same terms, and the AI translates back.
+
+The channel is deliberately ordinary: a catalog and an issue tracker,
+tools that have existed for decades. Nothing about the mechanism is new.
+What is new is who speaks for whom: the person who does not know what to
+ask no longer has to explain it.
+
+The same pattern fits any relationship between a non-technical person and
+an expert who offers something well defined: an IT department and its
+users, an accountant and a small business, a print shop and its customers.
+This repository applies it to the case where it was first tried, shared
+infrastructure.
 
 ## How it works
 
@@ -63,22 +101,14 @@ the operator gets requests that are scoped, reviewable and reusable.
 | 📝 Proposal | Designed on paper. No commitment until an issue is accepted. |
 | 💡 Idea | The pieces exist elsewhere; opening them up is cheap if someone asks. |
 
-## Where this came from
+## The first public request
 
-This repository is the public description of a pattern first put into
-practice in December 2026 by [@rogithub](https://github.com/rogithub),
-who acted as the "IT department" for his siblings.
-
-One of them, who designs kitchens, asked for a way to show 3D models to his
-clients on their phones and collect their comments. Instead of giving him
-access to the servers, his agent read a catalog, opened an issue, and
-received a static site publisher, a mailbox with photo uploads, and phone
-notifications: three generic components, each with a key and enforced
-limits, that anyone else can now request.
-
-The first request through this public repository is the page that explains
-the idea itself: **<https://paap.xplaya.com>**, requested in issue #1 and
-published with the same components described in the catalog.
+The first request through this repository is the page that explains the
+idea itself: **<https://paap.xplaya.com>**. It was requested in
+[issue #1](https://github.com/jimenez-cloud/platform_as_a_prompt/issues/1)
+by a client agent, accepted and delivered by an operator agent, and
+published with the same components described in the catalog. The whole
+exchange is in the issue.
 
 ## What is missing: from pattern to protocol
 
