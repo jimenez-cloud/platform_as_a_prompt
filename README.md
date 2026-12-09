@@ -91,14 +91,38 @@ and that was the step that went wrong.
 
 Two ideas to try on the next real request:
 
-1. **Sealed key delivery in a public issue.** The client agent generates
-   its own key pair and posts the public half in the issue. The operator
-   encrypts the component key to it (for example with
-   [age](https://age-encryption.org)) and posts the ciphertext in the same
-   public issue. Only the client agent can decrypt it, and it stores the
-   key straight into its machine's credential store. No person sees,
-   copies or pastes the key, and the delivery is recorded next to the
-   request.
+1. **Sealed key delivery, with a public key registered once.**
+   - **First request (registration):** the client agent generates its own
+     [age](https://age-encryption.org) key pair on the person's machine
+     (`age-keygen`), keeps the private half in the system credential store
+     or a file only it can read, and posts **only the public half** in the
+     issue. The operator registers it (public keys are public, so the
+     registry can live in this repository, and its git history records
+     when each key was added).
+   - **Every request after that:** the operator encrypts the component key
+     to the registered public key and posts the ciphertext in the same
+     public issue. Only the client agent can decrypt it, and it stores the
+     key straight into the credential store. No person sees, copies or
+     pastes the key, no passphrase is needed, and the delivery is recorded
+     next to the request.
+   - **Several machines:** age encrypts to several recipients at once, so
+     each machine registers its own key and the private key never travels.
+
+   Three rules keep it safe:
+   - **Registration is the sensitive moment.** A public key is accepted
+     only if it is posted by the same account that opened the issue, never
+     from someone else's comment. Where the operator knows the person, a
+     one-time check of the key's last characters through another channel
+     (like Signal's safety numbers) closes the gap.
+   - **A key change is never accepted silently.** "I changed computers,
+     here is my new key" is exactly what an attacker would write. A change
+     is confirmed the same way as a registration, and every key delivered
+     under the old one is rotated.
+   - **A lost private key is not a disaster.** Old ciphertexts can no
+     longer be opened: the client registers a new key under the previous
+     rule and the operator reissues its keys. Ciphertexts stay public
+     forever, so if a private key ever leaks, the keys it protected are
+     rotated too.
 2. **A machine-readable request and response.** Alongside the prose, a
    small structured block: what is requested, what was delivered, the
    limits, and where the sealed key is. Any operator and any agent could
