@@ -80,6 +80,33 @@ The first request through this public repository is the page that explains
 the idea itself: **<https://paap.xplaya.com>**, requested in issue #1 and
 published with the same components described in the catalog.
 
+## What is missing: from pattern to protocol
+
+Asking for infrastructure through tickets, pull requests or issues is not
+new, and neither is documentation written for agents. What this repository
+describes today is a practice, not a protocol. Issue #1 showed where the
+gap is: the request, the review and the delivery all worked through the
+issue, but **handing over the key still depended on a person copying it**,
+and that was the step that went wrong.
+
+Two ideas to try on the next real request:
+
+1. **Sealed key delivery in a public issue.** The client agent generates
+   its own key pair and posts the public half in the issue. The operator
+   encrypts the component key to it (for example with
+   [age](https://age-encryption.org)) and posts the ciphertext in the same
+   public issue. Only the client agent can decrypt it, and it stores the
+   key straight into its machine's credential store. No person sees,
+   copies or pastes the key, and the delivery is recorded next to the
+   request.
+2. **A machine-readable request and response.** Alongside the prose, a
+   small structured block: what is requested, what was delivered, the
+   limits, and where the sealed key is. Any operator and any agent could
+   then implement the exchange without reading a manifesto.
+
+If both hold up in practice, they will be written down here as a
+specification.
+
 ## Using this repository
 
 - **Read the catalog:** [CATALOG.md](CATALOG.md)
